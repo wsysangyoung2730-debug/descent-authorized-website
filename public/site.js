@@ -54,27 +54,59 @@ if (typeof videoDialog.showModal === 'function') {
 const railLinks = Array.from(document.querySelectorAll('.section-rail a'));
 
 if (railLinks.length) {
+  const rail = railLinks[0].closest('nav');
   const sections = railLinks.map((link) => document.getElementById(link.hash.slice(1)));
   const links = [...railLinks, ...document.querySelectorAll('.site-nav a')];
   const header = document.querySelector('.site-header');
   let currentId;
   let frame;
+  let landing = null;
+  let landingTimeout;
+  let nativeLanding = false;
+
+  function selectSection(section) {
+    if (section.id === currentId) return;
+    currentId = section.id;
+    for (const link of links) {
+      if (link.hash === '#' + currentId) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function releaseLanding() {
+    clearTimeout(landingTimeout);
+    landing = null;
+    nativeLanding = false;
+    scheduleUpdate();
+  }
+
+  function selectDestination(section, top, native = false) {
+    clearTimeout(landingTimeout);
+    landing = top;
+    nativeLanding = native;
+    selectSection(section);
+    // Restore position-based tracking if a browser interrupts the scroll.
+    landingTimeout = setTimeout(releaseLanding, 1600);
+  }
 
   function updateSection() {
     frame = 0;
-    const headerHeight = header.offsetHeight;
-    const marker = headerHeight + (window.innerHeight - headerHeight) / 2;
+    const marker = document.documentElement.clientHeight / 2;
     let current = sections[0];
     for (const section of sections) {
       if (section.getBoundingClientRect().top > marker) break;
       current = section;
     }
-    if (current.id === currentId) return;
-    currentId = current.id;
-    for (const link of links) {
-      if (link.hash === '#' + currentId) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+    // Keep the marks legible on the section physically behind the rail during travel.
+    const surface = current.id === 'world' ? 'light' : 'dark';
+    if (rail.dataset.surface !== surface) rail.dataset.surface = surface;
+    if (landing !== null) {
+      if (Math.abs(window.scrollY - landing) > 2) return;
+      clearTimeout(landingTimeout);
+      landing = null;
+      nativeLanding = false;
     }
+    selectSection(current);
   }
 
   function scheduleUpdate() {
@@ -87,6 +119,34 @@ if (railLinks.length) {
   }
 
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  for (const type of ['pointerdown', 'keydown']) {
+    window.addEventListener(type, releaseLanding, { passive: true });
+  }
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.altKey || event.shiftKey) return;
+    const anchor = event.target.closest('a[href^="#"]');
+    if (!anchor) return;
+    const section = anchor.hash === '#top' ? sections[0] : sections.find(item => '#' + item.id === anchor.hash);
+    if (!section) return;
+    const viewport = document.documentElement.clientHeight;
+    const top = window.scrollY + section.getBoundingClientRect().top - header.offsetHeight;
+    selectDestination(section, Math.max(0, Math.min(top, document.scrollingElement.scrollHeight - viewport)));
+  });
+  // Native touch and keyboard snapping can announce their target before settling.
+  document.addEventListener('scrollsnapchanging', event => {
+    const section = event.snapTargetBlock;
+    if ((landing !== null && !nativeLanding) || !sections.includes(section)) return;
+    const top = window.scrollY + section.getBoundingClientRect().top - header.offsetHeight;
+    if (section.getBoundingClientRect().height <= document.documentElement.clientHeight - header.offsetHeight + 2) {
+      selectDestination(section, Math.max(0, top), true);
+    } else if (nativeLanding) {
+      releaseLanding();
+    }
+  });
+  document.addEventListener('scrollsnapchange', () => {
+    if (nativeLanding) releaseLanding();
+  });
   window.addEventListener('resize', updateLayout);
   window.addEventListener('pageshow', updateLayout);
   if ('ResizeObserver' in window) {
@@ -95,10 +155,12 @@ if (railLinks.length) {
     sections.forEach((section) => observer.observe(section));
   }
   updateLayout();
-  enableSectionWheel([...sections, document.querySelector('.site-footer')], header);
+  enableSectionWheel([...sections, document.querySelector('.site-footer')], header, (target, top) => {
+    selectDestination(target.id ? target : sections[sections.length - 1], top);
+  });
 }
 
-function enableSectionWheel(stops, header) {
+function enableSectionWheel(stops, header, onMove) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const wheelPause = 180;
   let previousEvent = -Infinity;
@@ -106,13 +168,23 @@ function enableSectionWheel(stops, header) {
   let distance = 0;
   let readingRange;
   let nextPosition;
+  let nextStop;
   let advanced = false;
   let lastLanding;
+  let hold;
 
   function reset() {
     previousEvent = -Infinity;
     lastLanding = undefined;
+    hold = null;
   }
+
+  window.addEventListener('scroll', () => {
+    if (hold && !hold.settled && Math.abs(window.scrollY - hold.top) <= 2) {
+      hold.settled = true;
+      hold.until = performance.now() + 350;
+    }
+  }, { passive: true });
 
   function startGesture(sign, now) {
     const viewport = document.documentElement.clientHeight;
@@ -131,6 +203,7 @@ function enableSectionWheel(stops, header) {
     const canReadMore = sign > 0 ? position < range.end - 2 : position > range.start + 2;
     readingRange = canReadMore ? range : null;
     const neighbor = ranges[index + sign];
+    nextStop = stops[index + sign];
     nextPosition = neighbor && (sign > 0 ? neighbor.start : neighbor.end);
     direction = sign;
     distance = 0;
@@ -162,7 +235,10 @@ function enableSectionWheel(stops, header) {
     distance += Math.abs(delta);
     if (distance < 8) return;
     advanced = true;
+    if (hold && hold.direction === sign && now < hold.until) return;
+    hold = { direction: sign, top: nextPosition, until: now + 1250, settled: false };
     lastLanding = { top: nextPosition, time: now };
+    onMove(nextStop, nextPosition);
     window.scrollTo({ top: nextPosition, behavior: 'smooth' });
   }, { passive: false });
 
