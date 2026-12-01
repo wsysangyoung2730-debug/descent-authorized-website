@@ -263,11 +263,11 @@ body:has(.video-dialog[open]) { overflow: hidden; }
   .brand-name { font-size: .96rem; }
   .brand-name span { display: none; }
   .site-nav { gap: clamp(11px, 3.1vw, 24px); font-size: .88rem; }
-  .hero { min-height: max(670px, var(--section-viewport)); }
+  .hero { min-height: var(--section-viewport); }
   .hero-art { inset: 0 0 auto; height: 430px; }
   .hero-art img { object-position: 50% 53%; }
   .hero-art::after { background: linear-gradient(0deg, var(--ink) 0%, #101014aa 23%, #1010140c 72%, #10101437), linear-gradient(90deg, #10101450, transparent 24% 75%, #10101452); }
-  .hero-shell { align-items: end; padding-block: 242px 36px; }
+  .hero-shell { align-items: end; padding-block: clamp(128px, 29svh, 242px) 36px; }
   .hero .eyebrow { margin-bottom: 17px; font-size: .73rem; }
   .hero .eyebrow::before { width: 17px; }
   .hero h1 { font-size: clamp(4.05rem, 11.45vw, 6.8rem); }
@@ -276,21 +276,23 @@ body:has(.video-dialog[open]) { overflow: hidden; }
   .hero-actions { margin-top: 22px; }
   .hero-foot { min-height: 57px; grid-template-columns: 1fr auto; font-size: .78rem; }
   .hero-foot .scroll-link { display: none; }
-  .section-shell { padding-block: 72px; }
+  .section-shell { padding-block: clamp(24px, 4svh, 48px); }
   .section-intro, .endcap-grid { grid-template-columns: 1fr; gap: 22px; }
+  .section-intro { gap: 14px; margin-bottom: clamp(16px, 2.6svh, 26px); }
   .section-intro h2, .endcap h2 { font-size: clamp(2.8rem, 9.6vw, 4.65rem); }
   .section-intro .eyebrow, .endcap .eyebrow { margin-bottom: 12px; }
-  .world-scene img { aspect-ratio: 1.42 / 1; }
+  .world-scene img { aspect-ratio: 1.42 / 1; max-height: 42svh; }
   .feature-panel { grid-template-columns: 1fr; }
+  .feature-panel img { max-height: 32svh; }
   .feature-caption { gap: 10px; }
   .feature-tabs { gap: 6px; }
   .feature-tabs button { min-width: 0; padding-inline: 13px; flex: 1; }
-  .floor-panel img { aspect-ratio: 1.55 / 1; }
+  .floor-panel img { aspect-ratio: 1.55 / 1; max-height: 32svh; }
   .floor-caption { position: static; padding: 16px 18px 19px; background: #13111a; }
   .floor-tabs button { padding-inline: 8px; }
-  .endcap-grid { padding-block: 65px; }
+  .endcap-grid { padding-block: clamp(24px, 4svh, 48px); }
   .endcap h2 { margin-bottom: 16px; }
-  .endcap-art { max-width: 530px; }
+  .endcap-art { max-width: min(100%, 530px); width: auto; max-height: 40svh; }
   .footer-inner { grid-template-columns: 1fr auto; gap: 8px 16px; padding-block: 22px; }
   .site-footer small { grid-column: 1; grid-row: 2; }
   .back-to-top { grid-column: 2; grid-row: 1 / span 2; }
