@@ -59,16 +59,12 @@ figure, p, h1, h2, h3 { margin: 0; }
 .site-nav a, .back-to-top { transition: color .18s ease; }
 .site-nav a:hover, .site-nav a[aria-current="location"], .back-to-top:hover { color: var(--accent); }
 
-/* Use the document scroller so oversized chapters can still be read to their ends. */
-html:has(.section-rail) { scroll-snap-type: y mandatory; }
-main > section[id] { scroll-snap-align: start; scroll-snap-stop: always; }
 main:has(#intro) > section:not(.hero) {
   min-height: var(--section-viewport);
   display: grid;
   align-content: center;
   grid-template-columns: minmax(0, 1fr);
 }
-body:has(.section-rail) .site-footer { scroll-snap-align: end; }
 
 .section-rail {
   position: fixed;
@@ -319,7 +315,6 @@ body:has(.video-dialog[open]) { overflow: hidden; }
   .section-rail a { height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html:has(.section-rail) { scroll-snap-type: none; }
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
