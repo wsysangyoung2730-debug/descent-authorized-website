@@ -95,4 +95,79 @@ if (railLinks.length) {
     sections.forEach((section) => observer.observe(section));
   }
   updateLayout();
+  enableSectionWheel([...sections, document.querySelector('.site-footer')], header);
+}
+
+function enableSectionWheel(stops, header) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const wheelPause = 180;
+  let previousEvent = -Infinity;
+  let direction = 0;
+  let distance = 0;
+  let readingRange;
+  let nextPosition;
+  let advanced = false;
+  let lastLanding;
+
+  function reset() {
+    previousEvent = -Infinity;
+    lastLanding = undefined;
+  }
+
+  function startGesture(sign, now) {
+    const viewport = document.documentElement.clientHeight;
+    const max = Math.max(0, document.scrollingElement.scrollHeight - viewport);
+    const top = window.scrollY;
+    // A deliberate second gesture can arrive before smooth scrolling has settled.
+    const position = lastLanding && now - lastLanding.time < 1000 ? lastLanding.top : top;
+    const ranges = stops.map(stop => {
+      const rect = stop.getBoundingClientRect();
+      const start = Math.min(max, Math.max(0, top + rect.top - header.offsetHeight));
+      return { start, end: Math.max(start, Math.min(max, top + rect.bottom - viewport)) };
+    });
+    let index = 0;
+    while (index + 1 < ranges.length && ranges[index + 1].start <= position + 2) index++;
+    const range = ranges[index];
+    const canReadMore = sign > 0 ? position < range.end - 2 : position > range.start + 2;
+    readingRange = canReadMore ? range : null;
+    const neighbor = ranges[index + sign];
+    nextPosition = neighbor && (sign > 0 ? neighbor.start : neighbor.end);
+    direction = sign;
+    distance = 0;
+    advanced = false;
+    lastLanding = undefined;
+  }
+
+  window.addEventListener('wheel', event => {
+    if (reducedMotion.matches || videoDialog.open || !event.cancelable || event.defaultPrevented ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+        Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+    const now = performance.now();
+    const sign = Math.sign(event.deltaY);
+    if (sign !== direction || now - previousEvent > wheelPause) startGesture(sign, now);
+    previousEvent = now;
+    if (!readingRange && nextPosition == null) return;
+    event.preventDefault();
+    // Trackpads keep sending wheel events as momentum decays after the fingers lift.
+    if (advanced) return;
+    let delta = event.deltaY;
+    if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) delta *= 16;
+    if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) delta *= document.documentElement.clientHeight;
+    if (readingRange) {
+      const top = Math.min(readingRange.end, Math.max(readingRange.start, window.scrollY + delta));
+      window.scrollTo({ top, behavior: 'instant' });
+      return;
+    }
+    distance += Math.abs(delta);
+    if (distance < 8) return;
+    advanced = true;
+    lastLanding = { top: nextPosition, time: now };
+    window.scrollTo({ top: nextPosition, behavior: 'smooth' });
+  }, { passive: false });
+
+  for (const type of ['pointerdown', 'keydown', 'hashchange', 'pageshow', 'resize']) {
+    window.addEventListener(type, reset);
+  }
+  reducedMotion.addEventListener('change', reset);
 }
