@@ -62,7 +62,6 @@ if (railLinks.length) {
   let frame;
   let landing = null;
   let landingTimeout;
-  let nativeLanding = false;
 
   function selectSection(section) {
     if (section.id === currentId) return;
@@ -76,14 +75,12 @@ if (railLinks.length) {
   function releaseLanding() {
     clearTimeout(landingTimeout);
     landing = null;
-    nativeLanding = false;
     scheduleUpdate();
   }
 
-  function selectDestination(section, top, native = false) {
+  function selectDestination(section, top) {
     clearTimeout(landingTimeout);
     landing = top;
-    nativeLanding = native;
     selectSection(section);
     // Restore position-based tracking if a browser interrupts the scroll.
     landingTimeout = setTimeout(releaseLanding, 1600);
@@ -104,7 +101,6 @@ if (railLinks.length) {
       if (Math.abs(window.scrollY - landing) > 2) return;
       clearTimeout(landingTimeout);
       landing = null;
-      nativeLanding = false;
     }
     selectSection(current);
   }
@@ -119,7 +115,7 @@ if (railLinks.length) {
   }
 
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
-  for (const type of ['pointerdown', 'keydown']) {
+  for (const type of ['wheel', 'pointerdown', 'keydown']) {
     window.addEventListener(type, releaseLanding, { passive: true });
   }
   document.addEventListener('click', event => {
@@ -133,20 +129,6 @@ if (railLinks.length) {
     const top = window.scrollY + section.getBoundingClientRect().top - header.offsetHeight;
     selectDestination(section, Math.max(0, Math.min(top, document.scrollingElement.scrollHeight - viewport)));
   });
-  // Native touch and keyboard snapping can announce their target before settling.
-  document.addEventListener('scrollsnapchanging', event => {
-    const section = event.snapTargetBlock;
-    if ((landing !== null && !nativeLanding) || !sections.includes(section)) return;
-    const top = window.scrollY + section.getBoundingClientRect().top - header.offsetHeight;
-    if (section.getBoundingClientRect().height <= document.documentElement.clientHeight - header.offsetHeight + 2) {
-      selectDestination(section, Math.max(0, top), true);
-    } else if (nativeLanding) {
-      releaseLanding();
-    }
-  });
-  document.addEventListener('scrollsnapchange', () => {
-    if (nativeLanding) releaseLanding();
-  });
   window.addEventListener('resize', updateLayout);
   window.addEventListener('pageshow', updateLayout);
   if ('ResizeObserver' in window) {
@@ -155,95 +137,78 @@ if (railLinks.length) {
     sections.forEach((section) => observer.observe(section));
   }
   updateLayout();
-  enableSectionWheel([...sections, document.querySelector('.site-footer')], header, (target, top) => {
-    selectDestination(target.id ? target : sections[sections.length - 1], top);
-  });
+  enableGentleAlignment(sections, header);
 }
 
-function enableSectionWheel(stops, header, onMove) {
+function enableGentleAlignment(sections, header) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const wheelPause = 180;
-  let previousEvent = -Infinity;
+  const edgeDistance = 18;
+  const idleDelay = 160;
+  let timer;
+  let manual = false;
+  let touching = false;
+  let lastY = window.scrollY;
   let direction = 0;
-  let distance = 0;
-  let readingRange;
-  let nextPosition;
-  let nextStop;
-  let advanced = false;
-  let lastLanding;
-  let hold;
 
-  function reset() {
-    previousEvent = -Infinity;
-    lastLanding = undefined;
-    hold = null;
+  function cancel() {
+    clearTimeout(timer);
+    manual = false;
+    direction = 0;
   }
 
-  window.addEventListener('scroll', () => {
-    if (hold && !hold.settled && Math.abs(window.scrollY - hold.top) <= 2) {
-      hold.settled = true;
-      hold.until = performance.now() + 350;
+  function settle() {
+    if (!manual || touching || !direction || reducedMotion.matches || videoDialog.open) return;
+    const sign = direction;
+    cancel();
+    for (const section of sections) {
+      const gap = section.getBoundingClientRect().top - header.offsetHeight;
+      // Only finish the last few pixels in the direction the reader was moving.
+      if (gap * sign > 1 && gap * sign <= edgeDistance) {
+        window.scrollBy({ top: gap, behavior: 'smooth' });
+        return;
+      }
     }
-  }, { passive: true });
+  }
 
-  function startGesture(sign, now) {
-    const viewport = document.documentElement.clientHeight;
-    const max = Math.max(0, document.scrollingElement.scrollHeight - viewport);
-    const top = window.scrollY;
-    // A deliberate second gesture can arrive before smooth scrolling has settled.
-    const position = lastLanding && now - lastLanding.time < 1000 ? lastLanding.top : top;
-    const ranges = stops.map(stop => {
-      const rect = stop.getBoundingClientRect();
-      const start = Math.min(max, Math.max(0, top + rect.top - header.offsetHeight));
-      return { start, end: Math.max(start, Math.min(max, top + rect.bottom - viewport)) };
-    });
-    let index = 0;
-    while (index + 1 < ranges.length && ranges[index + 1].start <= position + 2) index++;
-    const range = ranges[index];
-    const canReadMore = sign > 0 ? position < range.end - 2 : position > range.start + 2;
-    readingRange = canReadMore ? range : null;
-    const neighbor = ranges[index + sign];
-    nextStop = stops[index + sign];
-    nextPosition = neighbor && (sign > 0 ? neighbor.start : neighbor.end);
-    direction = sign;
-    distance = 0;
-    advanced = false;
-    lastLanding = undefined;
+  function schedule() {
+    clearTimeout(timer);
+    if (manual && !touching && direction) timer = setTimeout(settle, idleDelay);
   }
 
   window.addEventListener('wheel', event => {
-    if (reducedMotion.matches || videoDialog.open || !event.cancelable || event.defaultPrevented ||
-        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
-        Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-
-    const now = performance.now();
-    const sign = Math.sign(event.deltaY);
-    if (sign !== direction || now - previousEvent > wheelPause) startGesture(sign, now);
-    previousEvent = now;
-    if (!readingRange && nextPosition == null) return;
-    event.preventDefault();
-    // Trackpads keep sending wheel events as momentum decays after the fingers lift.
-    if (advanced) return;
-    let delta = event.deltaY;
-    if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) delta *= 16;
-    if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) delta *= document.documentElement.clientHeight;
-    if (readingRange) {
-      const top = Math.min(readingRange.end, Math.max(readingRange.start, window.scrollY + delta));
-      window.scrollTo({ top, behavior: 'instant' });
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        Math.abs(event.deltaY) <= Math.abs(event.deltaX) || videoDialog.open) {
+      cancel();
       return;
     }
-    distance += Math.abs(delta);
-    if (distance < 8) return;
-    advanced = true;
-    if (hold && hold.direction === sign && now < hold.until) return;
-    hold = { direction: sign, top: nextPosition, until: now + 1250, settled: false };
-    lastLanding = { top: nextPosition, time: now };
-    onMove(nextStop, nextPosition);
-    window.scrollTo({ top: nextPosition, behavior: 'smooth' });
-  }, { passive: false });
-
-  for (const type of ['pointerdown', 'keydown', 'hashchange', 'pageshow', 'resize']) {
-    window.addEventListener(type, reset);
+    clearTimeout(timer);
+    manual = true;
+  }, { passive: true });
+  window.addEventListener('touchstart', () => {
+    cancel();
+    touching = true;
+  }, { passive: true });
+  window.addEventListener('touchmove', event => {
+    manual = event.touches.length === 1 && (window.visualViewport?.scale ?? 1) === 1;
+  }, { passive: true });
+  window.addEventListener('touchend', event => {
+    touching = event.touches.length > 0;
+    schedule();
+  }, { passive: true });
+  window.addEventListener('touchcancel', () => {
+    touching = false;
+    cancel();
+  }, { passive: true });
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (manual && y !== lastY) {
+      direction = Math.sign(y - lastY);
+      schedule();
+    }
+    lastY = y;
+  }, { passive: true });
+  for (const type of ['pointerdown', 'keydown', 'hashchange', 'resize', 'pageshow']) {
+    window.addEventListener(type, cancel);
   }
-  reducedMotion.addEventListener('change', reset);
+  reducedMotion.addEventListener('change', cancel);
 }
