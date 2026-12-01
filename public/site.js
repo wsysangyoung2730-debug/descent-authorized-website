@@ -62,6 +62,7 @@ if (railLinks.length) {
   let frame;
   let landing = null;
   let landingTimeout;
+  let nativeLanding = false;
 
   function selectSection(section) {
     if (section.id === currentId) return;
@@ -75,12 +76,14 @@ if (railLinks.length) {
   function releaseLanding() {
     clearTimeout(landingTimeout);
     landing = null;
+    nativeLanding = false;
     scheduleUpdate();
   }
 
-  function selectDestination(section, top) {
+  function selectDestination(section, top, native = false) {
     clearTimeout(landingTimeout);
     landing = top;
+    nativeLanding = native;
     selectSection(section);
     // Restore position-based tracking if a browser interrupts the scroll.
     landingTimeout = setTimeout(releaseLanding, 1600);
@@ -101,6 +104,7 @@ if (railLinks.length) {
       if (Math.abs(window.scrollY - landing) > 2) return;
       clearTimeout(landingTimeout);
       landing = null;
+      nativeLanding = false;
     }
     selectSection(current);
   }
@@ -132,11 +136,16 @@ if (railLinks.length) {
   // Native touch and keyboard snapping can announce their target before settling.
   document.addEventListener('scrollsnapchanging', event => {
     const section = event.snapTargetBlock;
-    if (landing !== null || !sections.includes(section)) return;
+    if ((landing !== null && !nativeLanding) || !sections.includes(section)) return;
     const top = window.scrollY + section.getBoundingClientRect().top - header.offsetHeight;
     if (section.getBoundingClientRect().height <= document.documentElement.clientHeight - header.offsetHeight + 2) {
-      selectDestination(section, Math.max(0, top));
+      selectDestination(section, Math.max(0, top), true);
+    } else if (nativeLanding) {
+      releaseLanding();
     }
+  });
+  document.addEventListener('scrollsnapchange', () => {
+    if (nativeLanding) releaseLanding();
   });
   window.addEventListener('resize', updateLayout);
   window.addEventListener('pageshow', updateLayout);
