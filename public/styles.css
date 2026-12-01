@@ -75,8 +75,15 @@ body:has(.section-rail) .site-footer { scroll-snap-align: end; }
   top: 50%;
   transform: translateY(-50%);
   display: grid;
-  color: white;
-  mix-blend-mode: difference;
+  --rail-mark: #c4b6d3;
+  --rail-active: #eadbff;
+  --rail-outline: #211a29;
+  color: var(--rail-active);
+}
+.section-rail:has(a[href="#world"][aria-current="location"]) {
+  --rail-mark: #70677a;
+  --rail-active: #302139;
+  --rail-outline: #f7f1fa;
 }
 .section-rail a {
   position: relative;
@@ -91,12 +98,12 @@ body:has(.section-rail) .site-footer { scroll-snap-align: end; }
   content: "";
   width: 12px;
   height: 3px;
-  background: currentColor;
-  opacity: .56;
-  transition: width .2s ease, opacity .2s ease;
+  background: var(--rail-mark);
+  box-shadow: 0 0 0 1px var(--rail-outline);
+  transition: width .2s ease, background-color .2s ease;
 }
-.section-rail a:is(:hover, :focus-visible)::before { opacity: 1; }
-.section-rail a[aria-current="location"]::before { width: 25px; opacity: 1; }
+.section-rail a:is(:hover, :focus-visible)::before { background: var(--rail-active); }
+.section-rail a[aria-current="location"]::before { width: 25px; height: 4px; background: var(--rail-active); }
 .section-rail a:focus-visible { outline-color: currentColor; outline-offset: -2px; }
 @media (hover: hover) {
   .section-rail a:is(:hover, :focus-visible)::after {
@@ -218,6 +225,29 @@ body:has(.video-dialog[open]) { overflow: hidden; }
   .section-intro { margin-bottom: 32px; }
 }
 
+@media (min-width: 741px) {
+  .hero { min-height: var(--section-viewport); }
+  .hero-shell { padding-block: clamp(1.5rem, 5svh, 4.25rem); }
+  .section-shell, .endcap-grid { padding-block: clamp(1.25rem, 3.4svh, 3.5rem); }
+  .section-intro { margin-bottom: clamp(1rem, 2.6svh, 2.25rem); }
+  .section-intro .eyebrow { margin-bottom: .65rem; }
+  .section-intro h2 { font-size: clamp(2.5rem, min(5.4vw, 8svh), 5.5rem); }
+  .world-scene img { max-height: clamp(12rem, 54svh, 38rem); }
+  .feature-panel { min-height: 0; }
+  .feature-panel img { max-height: clamp(12rem, 44svh, 30rem); }
+  .feature-caption { gap: .75rem; padding: clamp(1.25rem, 3.5svh, 3rem); }
+  .floor-tabs button { padding-block: .55rem .7rem; }
+  .floor-tabs button > span:first-child { font-size: clamp(1.45rem, min(3vw, 4svh), 2.8rem); }
+  .floor-panel {
+    display: grid;
+  }
+  .floor-panel img, .floor-caption { grid-area: 1 / 1; }
+  .floor-panel img { max-height: clamp(12rem, 42svh, 30rem); align-self: center; }
+  .floor-caption { position: static; align-self: end; padding-block: 2.75rem 1.15rem; }
+  .endcap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .endcap-art { width: auto; max-height: 68svh; justify-self: end; }
+}
+
 @media (max-width: 740px) {
   :root { --shell: calc(100% - 40px); --header-height: 61px; }
   main:has(#intro) .shell {
@@ -277,8 +307,7 @@ body:has(.video-dialog[open]) { overflow: hidden; }
 }
 
 @media (forced-colors: active) {
-  .section-rail { mix-blend-mode: normal; }
-  .section-rail a::before { background: LinkText; forced-color-adjust: none; }
+  .section-rail a::before, .section-rail a[aria-current="location"]::before { background: LinkText; box-shadow: none; forced-color-adjust: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.section-rail) { scroll-snap-type: none; }
