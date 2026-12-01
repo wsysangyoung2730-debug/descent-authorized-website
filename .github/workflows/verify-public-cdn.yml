@@ -1,0 +1,44 @@
+name: 공개 사이트 원본 대조
+on:
+  push:
+    branches: ['chore/#2-gameplayAsset']
+    paths: ['.github/workflows/verify-public-cdn.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Firebase 공개 파일 19개를 최신 원본과 비교
+        shell: python
+        run: |
+          import concurrent.futures, datetime, hashlib, json, time, urllib.error, urllib.request
+          expected = {"index.html":"cfa79b88e8d4c938bfb9fcffe563c0b5c7f8be79","language.css":"94613e25cc6f9a5fcc4050dad6c98314a867787d","language.js":"0697c7c66bd6addc6bd82334845ded817cf9e773","media/battle.webp":"7b766af265c1ae998552e229733daed2c5eccbbf","media/brand-icon.webp":"6b386342aa114463786906ff36c9eb35021accc7","media/clip-poster.webp":"10422376db1f9665ff54b8073ddb93f4644c8c45","media/cover.webp":"55bbb8bac5dcae5c37786bf138c084f77c90c006","media/exploration.webp":"6eb17c4ea928fa02322a8384c5f30bcf69790858","media/favicon.png":"186074836cd244c23bb3bfb4ea239dd5debac162","media/floor-08.webp":"07585a3ebabd19f8f5be33b946e71150bad128ab","media/floor-09.webp":"d7a3952e2182b955bdec9ad37bdf3b4db97d1ecf","media/floor-10.webp":"575b96b61308a66a04882521b2513dc1a7f01b71","media/gameplay.mp4":"76098baa47c30a27f9cd4db96636ad7cc9a67857","media/glyph.webp":"e0231f45c270f4f4559e8929b0a7e374c3cfc927","media/hero.webp":"db762971b11130621cc1c9790a4e37752f9d7b70","privacy/index.html":"c3b169a9170b992d9e674e626f6893a01ed3cb2c","privacy/privacy.css":"49a86282eb2d67cb52695c0d6d21b8a4d7df607e","site.js":"02edef863af6aef9d92d6ad84ea8b73ea5022514","styles.css":"0bc8e607cb31f26501de3ee279dcb1260a36217a"}
+          started = time.monotonic()
+          deadline = started + 130
+          def utc():
+              return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+          def inspect(item):
+              name, sha = item
+              route = name.removesuffix('index.html')
+              req = urllib.request.Request('https://descent-authorized.web.app/' + route + '?verify=' + str(time.time_ns()), headers={'Cache-Control': 'no-cache', 'Accept-Encoding': 'identity'})
+              checked = utc()
+              try:
+                  with urllib.request.urlopen(req, timeout=8) as response:
+                      data = response.read(5000001)
+                      actual = hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\x00' + data).hexdigest()
+                      return {'file': name, 'http': response.status, 'at': checked, 'expected': sha, 'actual': actual, 'matches': actual == sha}
+              except (OSError, ValueError) as exc:
+                  return {'file': name, 'http': getattr(exc, 'code', None), 'error': str(exc), 'at': checked, 'expected': sha, 'matches': False}
+          for attempt in range(1, 10):
+              with concurrent.futures.ThreadPoolExecutor(max_workers=8) as threads:
+                  files = list(threads.map(inspect, expected.items()))
+              failures = [f for f in files if not f['matches']]
+              print('CDN_RESULT ' + json.dumps({'attempt': attempt, 'finished': utc(), 'matching': len(files)-len(failures), 'files': files}, separators=(',', ':')), flush=True)
+              if not failures:
+                  break
+              target = started + attempt * 15
+              if attempt == 9 or time.monotonic() >= deadline or target > deadline:
+                  raise SystemExit(1)
+              time.sleep(max(0, target-time.monotonic()))
