@@ -1,0 +1,24 @@
+.policy-header-inner { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.policy-header .brand-name { line-height: 1.15; }
+.policy-main { width: min(100% - 40px, 720px); margin-inline: auto; padding-block: clamp(48px, 7vw, 96px) 60px; }
+.policy-main article { scroll-margin-top: calc(var(--header-height) + 24px); }
+.policy-main article + article:not([hidden]) { margin-top: 64px; }
+.policy-main article[hidden] + article { margin-top: 0; }
+.policy-intro { padding-bottom: 28px; }
+.policy-app { margin-bottom: 12px; font-size: 1rem; font-weight: 700; color: var(--accent); }
+.policy-intro h1 { font-size: clamp(2.1rem, 6vw, 4rem); letter-spacing: -.065em; line-height: 1.16; }
+.policy-date { margin-top: 15px; font-size: .94rem; color: var(--muted); }
+.policy-main section { padding-block: 26px; border-top: 1px solid var(--line); }
+.policy-main h2 { margin-bottom: 12px; font-size: clamp(1.2rem, 3vw, 1.5rem); letter-spacing: -.035em; line-height: 1.4; }
+.policy-main section p { line-height: 1.78; color: #d8d2dc; }
+.policy-main section p + p { margin-top: 10px; }
+.policy-main a, .policy-languages a { color: var(--accent); text-decoration: underline; text-underline-offset: .23em; }
+.policy-main a:hover, .policy-languages a:hover { color: var(--light); }
+.policy-footer { padding-top: 24px; border-top: 1px solid var(--line); }
+.policy-languages { display: flex; gap: 12px; }
+@media print {
+  .policy-header, .skip-link, .policy-footer { display: none; }
+  .policy-main { color: #111; background: white; width: 100%; padding: 0; }
+  .policy-main .policy-date, .policy-main section p, .policy-main a, .policy-main .policy-app { color: #222; }
+  .policy-main h2 { break-after: avoid; }
+}

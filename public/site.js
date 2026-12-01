@@ -51,20 +51,48 @@ if (typeof videoDialog.showModal === 'function') {
   });
 }
 
-const navigationLinks = Array.from(document.querySelectorAll('.site-nav a'));
+const railLinks = Array.from(document.querySelectorAll('.section-rail a'));
 
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const link = navigationLinks.find(({ hash }) => hash.slice(1) === entry.target.id);
-      if (entry.isIntersecting) {
-        navigationLinks.forEach((candidate) => candidate.removeAttribute('aria-current'));
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
-      }
+if (railLinks.length) {
+  const sections = railLinks.map((link) => document.getElementById(link.hash.slice(1)));
+  const links = [...railLinks, ...document.querySelectorAll('.site-nav a')];
+  const header = document.querySelector('.site-header');
+  let currentId;
+  let frame;
+
+  function updateSection() {
+    frame = 0;
+    const headerHeight = header.offsetHeight;
+    const marker = headerHeight + (window.innerHeight - headerHeight) / 2;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top > marker) break;
+      current = section;
     }
-  }, { rootMargin: '-20% 0px -57% 0px' });
+    if (current.id === currentId) return;
+    currentId = current.id;
+    for (const link of links) {
+      if (link.hash === '#' + currentId) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
 
-  navigationLinks.forEach(({ hash }) => observer.observe(document.getElementById(hash.slice(1))));
+  function scheduleUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateSection);
+  }
+
+  function updateLayout() {
+    document.documentElement.style.setProperty('--section-header-offset', header.offsetHeight + 'px');
+    scheduleUpdate();
+  }
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', updateLayout);
+  window.addEventListener('pageshow', updateLayout);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(updateLayout);
+    observer.observe(header);
+    sections.forEach((section) => observer.observe(section));
+  }
+  updateLayout();
 }
