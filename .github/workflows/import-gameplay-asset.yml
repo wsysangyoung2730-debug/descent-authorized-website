@@ -1,0 +1,28 @@
+name: 게임 원본 영상 가져오기
+on:
+  push:
+    branches: ['chore/#2-gameplayAsset']
+    paths: ['.github/workflows/import-gameplay-asset.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: 공개 영상의 크기와 Git 해시 검증
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 60 --output "$RUNNER_TEMP/gameplay.mp4" https://descent-authorized.web.app/media/gameplay.mp4
+          test "$(wc -c < "$RUNNER_TEMP/gameplay.mp4")" -eq 3899120
+          test "$(git hash-object "$RUNNER_TEMP/gameplay.mp4")" = 76098baa47c30a27f9cd4db96636ad7cc9a67857
+      - name: 검증한 원본을 Git 객체로 저장
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base64 -w 0 "$RUNNER_TEMP/gameplay.mp4" | jq -Rs '{encoding:"base64",content:.}' > "$RUNNER_TEMP/blob.json"
+          actual=$(gh api --method POST repos/wsysangyoung2730-debug/descent-authorized-website/git/blobs --input "$RUNNER_TEMP/blob.json" --jq '.sha')
+          test "$actual" = 76098baa47c30a27f9cd4db96636ad7cc9a67857
