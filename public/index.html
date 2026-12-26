@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101014">
+  <meta name="theme-color" content="#101316">
   <meta name="description" content="기억을 잃은 채 탑의 10층에서 깨어난 당신. Apple Pencil이나 손가락으로 마법진을 그려 싸우고, 아래층으로 내려가세요." data-en-content="Wake on the tenth floor of a tower with no memory of how you got there. Draw spells with Apple Pencil or your finger and fight your way down.">
+  <meta property="og:image" content="https://descent-authorized.web.app/media/keyart-09.webp">
   <meta property="og:type" content="website">
   <meta property="og:title" content="하강승인: 제0균열" data-en-content="Descent Authorized: Rift Zero">
   <meta property="og:description" content="열 번째 층에서 시작하는 iPadOS 3D 턴제 전략 어드벤처." data-en-content="A 3D turn-based strategy adventure for iPadOS that begins on the tenth floor of a tower.">
@@ -17,174 +18,210 @@
 </head>
 <body id="top">
   <a class="skip-link" href="#main" data-en="Skip to content">본문 바로 가기</a>
-
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="하강승인 처음으로" data-en-aria-label="Descent Authorized home">
-        <img src="media/brand-icon.webp" width="36" height="36" alt="">
-        <span class="brand-name" data-en="Descent Authorized">하강승인<span lang="en" data-en="RIFT ZERO">DESCENT AUTHORIZED</span></span>
-      </a>
+      <a class="brand" href="#top" aria-label="하강승인 처음으로" data-en-aria-label="Descent Authorized home"><img src="media/waypoint.webp" width="40" height="40" alt="">
+          <span class="brand-name"><strong data-en="Descent Authorized">하강승인</strong><span lang="en" data-en="RIFT ZERO">DESCENT AUTHORIZED</span></span></a>
       <nav class="site-nav" aria-label="주 메뉴" data-en-aria-label="Main navigation">
         <a href="#world" data-en="World">세계관</a>
         <a href="#play" data-en="Gameplay">플레이</a>
         <a href="#archive" data-en="Floor archive">층별 기록</a>
+        <a href="#platform" data-en="Game info">게임 정보</a>
       </nav>
       <div class="language-switch" role="group" aria-label="언어 선택" data-en-aria-label="Language">
-        <button type="button" lang="ko" data-language="ko" aria-pressed="true">한국어</button>
-        <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
+        <button type="button" lang="ko" data-language="ko" aria-label="한국어" aria-pressed="true">KO</button>
+        <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
-
   <nav class="section-rail" aria-label="섹션 바로가기" data-en-aria-label="Jump to a section">
     <a href="#intro" aria-label="게임 소개" aria-current="location" data-en-aria-label="Introduction"></a>
     <a href="#world" aria-label="세계관" data-en-aria-label="World"></a>
     <a href="#play" aria-label="플레이" data-en-aria-label="Gameplay"></a>
     <a href="#archive" aria-label="층별 기록" data-en-aria-label="Floor archive"></a>
-    <a href="#platform" aria-label="출시 안내" data-en-aria-label="Release information"></a>
+    <a href="#platform" aria-label="게임 정보" data-en-aria-label="Game information"></a>
   </nav>
 
   <main id="main">
-    <section class="hero" id="intro" aria-labelledby="game-title">
-      <div class="hero-art" aria-hidden="true">
-        <img src="media/hero.webp" alt="" width="1024" height="1024" fetchpriority="high">
-      </div>
-      <div class="shell hero-shell">
-        <div class="hero-copy">
-          <p class="eyebrow" lang="en">DESCENT AUTHORIZED / RIFT ZERO</p>
-          <h1 id="game-title" data-en="Descent Authorized">하강승인<span class="title-colon">:</span><br><span class="hero-subtitle" data-en="Rift Zero">제0균열</span></h1>
-          <p class="hero-lead" data-en="You wake on the tenth floor.">열 번째 층에서 눈을 뜬다.</p>
-          <p class="hero-description" data-en="Draw spells in battle and descend into the depths of the tower.">마법진을 그려 싸우고, 탑의 가장 깊은 곳으로.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#world" data-en="Explore the game">게임 살펴보기</a>
-            <a class="button button-outline" href="media/gameplay.mp4" data-open-video data-en="Watch gameplay"><span class="play-icon" aria-hidden="true"></span>플레이 영상</a>
+    <section class="hero" id="intro" aria-labelledby="game-title" data-tabs>
+      <div class="hero-stage">
+        <div class="scene-art scene-09" id="scene-09" role="tabpanel" aria-labelledby="select-09">
+          <picture>
+            <source media="(max-width: 680px)" srcset="media/keyart-09-portrait.webp" width="611" height="1086">
+            <img src="media/keyart-09.webp" width="1448" height="1086" fetchpriority="high" alt="보랏빛이 감도는 기록실에서 금속 후광을 두른 관리자가 기다린다." data-en-alt="A haloed Administrator waits among violet-lit filing cabinets.">
+          </picture>
+          <div class="scene-inscription" aria-hidden="true"><span>09F</span><i></i><span data-en="Records Keeper">기록 관리자</span></div>
+        </div>
+        <div class="scene-art scene-07" id="scene-07" role="tabpanel" aria-labelledby="select-07" hidden>
+          <picture>
+            <source media="(max-width: 680px)" srcset="media/keyart-07-portrait.webp" width="611" height="1086">
+            <img src="media/keyart-07.webp" width="1448" height="1086" loading="lazy" alt="푸른 조명과 좌표 장치 사이에 선 7층의 관리자." data-en-alt="The seventh-floor Administrator stands beside a blue coordinate mechanism.">
+          </picture>
+          <div class="scene-inscription" aria-hidden="true"><span>07F</span><i></i><span data-en="Coordinate Keeper">좌표 교정 관리자</span></div>
+        </div>
+        <div class="scene-art scene-04" id="scene-04" role="tabpanel" aria-labelledby="select-04" hidden>
+          <picture>
+            <source media="(max-width: 680px)" srcset="media/keyart-04-portrait.webp" width="611" height="1086">
+            <img src="media/keyart-04.webp" width="1448" height="1086" loading="lazy" alt="붉은 등불이 켜진 심사실에 검은 로브의 관리자가 서 있다." data-en-alt="A robed Administrator stands in a chamber lit by red lamps.">
+          </picture>
+          <div class="scene-inscription" aria-hidden="true"><span>04F</span><i></i><span data-en="Arbiter of Responsibility">책임 심사 관리자</span></div>
+        </div>
+        <div class="shell hero-content">
+          <div class="hero-copy">
+            <p class="kicker hero-kicker" lang="en">Descent Authorized</p>
+            <h1 id="game-title">
+              <span class="title-name" data-en="Descent Authorized">하강승인</span>
+              <span class="title-edition" data-en="Rift Zero">제0균열</span>
+            </h1>
+            <p class="hero-lead" data-en="You wake on the tenth floor with no memory of your name.">기억을 잃은 채 탑의 10층에서 눈을 뜬다.</p>
+            <p class="hero-description" data-en="Trace a spell with Apple Pencil or your finger, and fight your way down.">Apple Pencil이나 손가락으로 마법진을 그려, 아래층으로 향하세요.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" data-open-video href="media/gameplay.mp4"><span class="play-icon" aria-hidden="true"></span><span data-en="Watch combat footage">전투 영상 보기</span></a>
+              <a class="text-action" href="#world" data-en="Explore the world">세계관 살펴보기</a>
+            </div>
           </div>
         </div>
       </div>
-      <div class="shell hero-foot">
-        <span data-en="3D turn-based strategy adventure">3D 턴제 전략 어드벤처</span>
-        <a class="scroll-link" href="#world" data-en="Scroll to descend"><span aria-hidden="true"></span>스크롤하여 하강</a>
-        <span lang="en">10F — 01F</span>
+      <div class="scene-deck">
+        <div class="shell deck-layout">
+          <div class="deck-heading"><span class="gallery-icon" aria-hidden="true"></span><h2 id="scene-picker-title" data-en="The Administrators">관리자 원화</h2></div>
+          <div class="scene-tabs" role="tablist" aria-labelledby="scene-picker-title">
+            <button type="button" id="select-09" role="tab" aria-controls="scene-09" aria-selected="true">
+              <img src="media/scene-09-thumb.webp" width="180" height="112" alt="">
+              <span class="scene-label"><small>09F</small><span data-en="Records Keeper">기록 관리자</span></span>
+            </button>
+            <button type="button" id="select-07" role="tab" aria-controls="scene-07" aria-selected="false" tabindex="-1">
+              <img src="media/scene-07-thumb.webp" width="180" height="112" alt="">
+              <span class="scene-label"><small>07F</small><span data-en="Coordinate Keeper">좌표 교정 관리자</span></span>
+            </button>
+            <button type="button" id="select-04" role="tab" aria-controls="scene-04" aria-selected="false" tabindex="-1">
+              <img src="media/scene-04-thumb.webp" width="180" height="112" alt="">
+              <span class="scene-label"><small>04F</small><span data-en="Arbiter of Responsibility">책임 심사 관리자</span></span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="world" id="world" aria-labelledby="world-title">
-      <div class="shell section-shell">
-        <div class="section-intro world-intro">
-          <div>
-            <p class="eyebrow" lang="en">THE WORLD</p>
-            <h2 id="world-title"><span data-en="Your memory is gone.">기억은 없고,</span><br><span data-en="The exit lies below.">출구는 아래에.</span></h2>
-          </div>
-          <p class="section-description" data-en="You wake on the tenth floor of an unfamiliar tower, unable to remember even your name. Yet you can read its strange script, and your hand still knows how to draw spells. Follow the records left on each floor to uncover the tower’s history and your own.">이름과 기억을 잃은 채 낯선 탑의 10층에서 깨어납니다. 처음 보는 문자를 읽을 수 있고, 손은 이미 마법진을 그리는 법을 기억합니다. 층마다 남겨진 기록을 따라 탑과 자신의 과거를 밝혀내세요.</p>
+    <section class="chapter world-chapter" id="world" aria-labelledby="world-title">
+      <div class="shell world-layout">
+        <div class="world-copy">
+          <p class="kicker" lang="en">The world</p>
+          <h2 id="world-title"><span data-en="Your hands">손끝이 기억하는</span><br><em data-en="remember.">낯선 세계.</em></h2>
+          <p class="chapter-prose" data-en="You wake on the tenth floor of a tower. Your name escapes you, yet you can read the strange script on the walls. When you open the spellbook, your hand already knows where to draw the next line.">탑의 10층에서 눈을 뜹니다. 내 이름은 기억나지 않는데, 벽에 적힌 낯선 문자는 읽을 수 있습니다. 주문서를 펼치자 손은 이미 다음 선을 그을 자리를 알고 있습니다.</p>
+          <a class="chapter-link" href="#archive"><span data-en="Explore the tower">탑의 기록 열기</span></a>
         </div>
-        <figure class="world-scene">
-          <img src="media/floor-10.webp" alt="검푸른 빛이 남아 있는 폐쇄된 사무실. 중앙의 닫힌 문 양옆에 낡은 책상과 장비가 있다." width="1200" height="800" loading="lazy" data-en-alt="Worn desks and equipment flank a closed door in a dim, blue-lit office.">
-          <figcaption data-en="Sealed Office"><span lang="en">10F</span> 폐쇄된 사무실</figcaption>
+        <figure class="world-plate">
+          <div class="world-plate-image">
+            <img src="media/keyart-10.webp" width="1448" height="1086" loading="lazy" alt="주인공이 처음 깨어나는 10층 사무실의 콘셉트 원화" data-en-alt="Concept art of the tenth-floor office where the protagonist first wakes.">
+          </div>
+          <figcaption><span lang="en">10F</span><span data-en="Sealed office · Concept art">폐쇄된 사무실 · 콘셉트 원화</span></figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="play section-dark" id="play" aria-labelledby="play-title">
-      <div class="shell section-shell">
-        <div class="section-intro">
-          <div>
-            <p class="eyebrow" lang="en">GAMEPLAY</p>
-            <h2 id="play-title"><span data-en="Connect the dots.">선을 잇는 순간,</span><br><span data-en="Cast a spell.">주문이 된다.</span></h2>
-          </div>
-          <p class="section-description" data-en="Draw a glyph with Apple Pencil or your finger to cast a spell. Read your opponent’s next move and decide what to draw this turn.">Apple Pencil이나 손가락으로 문양을 그려 주문을 발동합니다. 상대의 다음 행동을 읽고, 이번 턴에 무엇을 그릴지 결정하세요.</p>
+    <section class="chapter play-chapter" id="play" aria-labelledby="play-title">
+      <div class="shell">
+        <div class="play-heading">
+          <p class="kicker" lang="en">Gameplay</p>
+          <h2 id="play-title"><span data-en="Draw a line.">선을 그어,</span> <em data-en="Cast a spell.">주문을 깨우다.</em></h2>
         </div>
-        <div class="feature-switcher" data-tabs>
-          <div class="feature-tabs" role="tablist" aria-label="플레이 방식" data-en-aria-label="Gameplay features">
-            <button type="button" id="tab-explore" role="tab" aria-controls="panel-explore" aria-selected="true" data-en="Exploration">탐색</button>
-            <button type="button" id="tab-glyph" role="tab" aria-controls="panel-glyph" aria-selected="false" tabindex="-1" data-en="Drawing glyphs">문양 입력</button>
-            <button type="button" id="tab-battle" role="tab" aria-controls="panel-battle" aria-selected="false" tabindex="-1" data-en="Turn-based combat">턴제 전투</button>
+        <div class="play-switcher" data-tabs>
+          <div class="play-tabs" role="tablist" aria-label="플레이 방식" data-en-aria-label="Gameplay features">
+            <button id="tab-glyph" type="button" role="tab" aria-controls="panel-glyph" aria-selected="true" data-en="Glyphs">마법진</button>
+            <button id="tab-battle" type="button" role="tab" aria-controls="panel-battle" aria-selected="false" tabindex="-1" data-en="Combat">전투</button>
+            <button id="tab-explore" type="button" role="tab" aria-controls="panel-explore" aria-selected="false" tabindex="-1" data-en="Exploration">탐색</button>
           </div>
-          <article class="feature-panel" id="panel-explore" role="tabpanel" aria-labelledby="tab-explore" tabindex="0">
-            <img src="media/exploration.webp" alt="7층의 푸른 탐색 공간과 잔류체 조우 준비 화면" width="1280" height="841" loading="lazy" data-en-alt="The blue-lit exploration area on floor seven, with an encounter about to begin.">
-            <div class="feature-caption">
-              <h3 data-en="Read the records left behind.">탑에 남겨진 기록을 읽는다.</h3>
-              <p data-en="Search locked rooms and piece together scattered records. A spell you just learned could open the way forward.">잠긴 구역과 흩어진 기록을 조사하세요. 새로 익힌 주문이 다음 길을 여는 단서가 됩니다.</p>
+          <article class="play-panel" id="panel-glyph" role="tabpanel" aria-labelledby="tab-glyph" tabindex="0">
+            <div class="play-still"><img src="media/glyph.webp" width="1280" height="841" loading="lazy" alt="펼친 주문서와 직접 점을 이어 문양을 그리는 입력판" data-en-alt="An open spellbook beside a drawing pad for connecting dots into glyphs."></div>
+            <div class="play-note">
+              <h3 data-en="A spell at your fingertips.">손끝에서 완성되는 마법진.</h3>
+              <p class="chapter-prose" data-en="Follow the path in your spellbook with Apple Pencil or your finger. The glyph you draw decides which spell you cast.">주문서의 문양을 보고 Apple Pencil이나 손가락으로 점을 이으세요. 어떤 선을 긋느냐에 따라 발동하는 주문이 달라집니다.</p>
             </div>
           </article>
-          <article class="feature-panel" id="panel-glyph" role="tabpanel" aria-labelledby="tab-glyph" tabindex="0" hidden>
-            <img src="media/glyph.webp" alt="펼쳐진 주문서 옆에서 입력판의 점을 이어 문양을 연습하는 화면" width="1280" height="841" loading="lazy" data-en-alt="An open spellbook beside a drawing pad where dots are connected to practice a glyph.">
-            <div class="feature-caption">
-              <h3 data-en="Trace a spell by hand.">내 손으로 주문을 완성한다.</h3>
-              <p data-en="Learn a glyph from your spellbook and draw it on the pad. Each spell has its own path and effect.">주문서에서 문양을 배우고 입력판에 직접 그리세요. 주문마다 따라야 할 경로와 효과가 다릅니다.</p>
+          <article class="play-panel" id="panel-battle" role="tabpanel" aria-labelledby="tab-battle" tabindex="0" hidden>
+            <div class="play-still"><img src="media/battle.webp" width="1280" height="841" loading="lazy" alt="적의 다음 행동, 주문 카드와 마법진 입력판을 함께 보여주는 전투 화면" data-en-alt="A turn-based battle showing the enemy’s next move, spell cards and a glyph pad."></div>
+            <div class="play-note">
+              <h3 data-en="Strike, or raise a barrier?">공격할까, 방벽을 세울까.</h3>
+              <p class="chapter-prose" data-en="Read the Administrator’s next move. Spend your remaining mana on an attack, or draw a barrier to survive the next turn.">관리자의 다음 행동을 읽으세요. 남은 마나로 공격 주문을 쓸지, 방벽을 그려 다음 턴을 버틸지 결정합니다.</p>
             </div>
           </article>
-          <article class="feature-panel" id="panel-battle" role="tabpanel" aria-labelledby="tab-battle" tabindex="0" hidden>
-            <img src="media/battle.webp" alt="적의 다음 행동, 주문 카드, 문양 입력판이 함께 표시된 턴제 전투 화면" width="1280" height="841" loading="lazy" data-en-alt="The battle screen shows the enemy’s next move, spell cards, and a glyph pad.">
-            <div class="feature-caption">
-              <h3 data-en="Choose before the enemy moves.">적이 움직이기 전에 선택한다.</h3>
-              <p data-en="Watch the Administrator telegraph its next attack. Will you spend your remaining mana on a strike or a barrier?">관리자의 공격 예고를 보고, 남은 마나로 공격할지 방벽을 펼칠지 결정하세요.</p>
+          <article class="play-panel" id="panel-explore" role="tabpanel" aria-labelledby="tab-explore" tabindex="0" hidden>
+            <div class="play-still"><img src="media/exploration.webp" width="1280" height="841" loading="lazy" alt="푸른빛의 탐색 공간에서 잔류체와 조우하기 직전의 화면" data-en-alt="A blue-lit exploration area just before an encounter with a remnant."></div>
+            <div class="play-note">
+              <h3 data-en="Read what the tower left behind.">남겨진 기록에서 단서를 찾다.</h3>
+              <p class="chapter-prose" data-en="Piece together the records scattered across each floor. A glyph you have just learned may open the way into a locked room.">층마다 흩어진 기록을 조사하세요. 방금 익힌 문양 하나가 잠긴 구역으로 통하는 단서가 됩니다.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="archive" id="archive" aria-labelledby="archive-title">
-      <div class="shell section-shell">
-        <div class="section-intro">
+    <section class="chapter archive-chapter" id="archive" aria-labelledby="archive-title">
+      <div class="shell">
+        <div class="archive-heading">
           <div>
-            <p class="eyebrow" lang="en">FLOOR ARCHIVE</p>
-            <h2 id="archive-title"><span data-en="Floor by floor,">한 층씩,</span><br><span data-en="closer to the truth.">진실에 가까이.</span></h2>
+            <p class="kicker" lang="en">Floor archive</p>
+            <h2 id="archive-title" data-en="Within the tower.">탑의 층별 기록.</h2>
           </div>
-          <p class="section-description" data-en="Your descent leads from the tenth floor to the first. Explore the three rooms where your journey begins.">탑은 10층에서 1층으로 이어집니다. 여정의 시작을 이루는 세 공간을 먼저 둘러보세요.</p>
+          <p class="chapter-prose" data-en="The descent begins on the tenth floor. Explore the first three rooms and the traces their occupants left behind.">하강은 10층에서 시작됩니다. 처음 마주할 세 공간과 그곳에 남은 흔적을 살펴보세요.</p>
         </div>
-        <div class="archive-switcher" data-tabs>
-          <div class="floor-tabs" role="tablist" aria-label="탑의 층별 공간" data-en-aria-label="Tower floors">
-            <button type="button" id="tab-floor-10" role="tab" aria-controls="panel-floor-10" aria-selected="true"><span lang="en">10F</span><span data-en="Sealed Office">폐쇄된 사무실</span></button>
-            <button type="button" id="tab-floor-09" role="tab" aria-controls="panel-floor-09" aria-selected="false" tabindex="-1"><span lang="en">09F</span><span data-en="Records Room">기록실</span></button>
-            <button type="button" id="tab-floor-08" role="tab" aria-controls="panel-floor-08" aria-selected="false" tabindex="-1"><span lang="en">08F</span><span data-en="Rift Observatory">균열 관측실</span></button>
+        <div class="archive-selector" data-tabs>
+          <div class="floor-keys" role="tablist" aria-label="탑의 층 선택" data-en-aria-label="Select a floor">
+            <button type="button" id="tab-floor-10" role="tab" aria-controls="panel-floor-10" aria-selected="true" aria-label="10층 폐쇄된 사무실" data-en-aria-label="Floor 10, sealed office"><b lang="en">10<span>F</span></b><span data-en="Sealed office">폐쇄된 사무실</span></button>
+            <button type="button" id="tab-floor-09" role="tab" aria-controls="panel-floor-09" aria-selected="false" tabindex="-1" aria-label="9층 기록실" data-en-aria-label="Floor 9, records room"><b lang="en">09<span>F</span></b><span data-en="Records room">기록실</span></button>
+            <button type="button" id="tab-floor-08" role="tab" aria-controls="panel-floor-08" aria-selected="false" tabindex="-1" aria-label="8층 균열 관측실" data-en-aria-label="Floor 8, rift observatory"><b lang="en">08<span>F</span></b><span data-en="Rift observatory">균열 관측실</span></button>
           </div>
-          <article class="floor-panel" id="panel-floor-10" role="tabpanel" aria-labelledby="tab-floor-10" tabindex="0">
-            <img src="media/floor-10.webp" alt="책상과 낡은 기계가 남은 10층의 어두운 사무실" width="1200" height="800" loading="lazy" data-en-alt="The dark office on the tenth floor, with desks and aging machinery.">
-            <div class="floor-caption"><h3 data-en="Sealed Office">폐쇄된 사무실</h3><p data-en="This is where you wake. In an office long out of use, you learn your first glyph.">눈을 뜬 곳. 오래 멈춰 있던 사무실에서 첫 문양을 익힙니다.</p></div>
+          <article class="archive-entry" id="panel-floor-10" role="tabpanel" aria-labelledby="tab-floor-10" tabindex="0">
+            <img src="media/floor-10.webp" width="1200" height="800" loading="lazy" alt="닫힌 문 양옆에 책상과 낡은 기계가 늘어선 10층 사무실" data-en-alt="Worn desks and aging machinery flank a closed door in the tenth-floor office.">
+            <div class="archive-caption"><h3 data-en="Sealed office">폐쇄된 사무실</h3><p data-en="This is where you wake. In an office long out of use, you learn your first glyph.">눈을 뜬 곳. 오래 멈춰 있던 사무실에서 첫 문양을 익힙니다.</p></div>
           </article>
-          <article class="floor-panel" id="panel-floor-09" role="tabpanel" aria-labelledby="tab-floor-09" tabindex="0" hidden>
-            <img src="media/floor-09.webp" alt="서류 선반과 보라색으로 빛나는 문이 있는 9층 기록실" width="1200" height="900" loading="lazy" data-en-alt="Shelves of documents and a glowing violet door on the ninth floor.">
-            <div class="floor-caption"><h3 data-en="Records Room">기록실</h3><p data-en="The tower’s history is stored here. Among the abandoned files you find a trace of something familiar.">탑의 기록을 보존하는 층. 남겨진 문서 사이로 익숙한 흔적을 발견합니다.</p></div>
+          <article class="archive-entry" id="panel-floor-09" role="tabpanel" aria-labelledby="tab-floor-09" tabindex="0" hidden>
+            <img src="media/floor-09.webp" width="1200" height="900" loading="lazy" alt="서류 선반과 보라색으로 빛나는 문이 있는 9층 기록실" data-en-alt="Shelves of documents and a glowing violet door in the ninth-floor records room.">
+            <div class="archive-caption"><h3 data-en="Records room">기록실</h3><p data-en="The tower’s history is stored here. In a pile of abandoned files, you find something familiar.">탑의 역사를 보존하는 층. 남겨진 문서 사이로 익숙한 흔적을 발견합니다.</p></div>
           </article>
-          <article class="floor-panel" id="panel-floor-08" role="tabpanel" aria-labelledby="tab-floor-08" tabindex="0" hidden>
-            <img src="media/floor-08.webp" alt="관측 장비가 배치된 8층의 원형 관측실" width="800" height="500" loading="lazy" data-en-alt="Observation instruments line a circular room on the eighth floor.">
-            <div class="floor-caption"><h3 data-en="Rift Observatory">균열 관측실</h3><p data-en="Researchers once observed the rift here. Beyond the locked main chamber lies a clue to the tower’s purpose.">균열을 관측하던 공간. 잠긴 본실 너머에서 탑의 용도를 엿볼 수 있습니다.</p></div>
+          <article class="archive-entry" id="panel-floor-08" role="tabpanel" aria-labelledby="tab-floor-08" tabindex="0" hidden>
+            <img src="media/floor-08.webp" width="800" height="500" loading="lazy" alt="둥근 벽을 따라 관측 장비가 배치된 8층 관측실" data-en-alt="Observation instruments line the circular room on the eighth floor.">
+            <div class="archive-caption"><h3 data-en="Rift observatory">균열 관측실</h3><p data-en="Researchers once watched the rift from here. A clue to the tower’s purpose lies beyond the locked chamber.">연구자들이 균열을 관측하던 공간. 잠긴 본실 너머에 탑의 용도를 밝힐 단서가 있습니다.</p></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="endcap" id="platform" aria-labelledby="platform-title">
-      <div class="shell endcap-grid">
-        <div class="endcap-copy">
-          <p class="eyebrow" lang="en">DESCENT AUTHORIZED</p>
-          <h2 id="platform-title"><span data-en="Preparing for">다음 하강을</span><br><span data-en="the next descent.">준비 중입니다.</span></h2>
-          <p class="section-description" data-en="Descent Authorized: Rift Zero is a 3D turn-based strategy adventure for iPadOS 18 and later. It began as a Challenge 5 project at the Apple Developer Academy @ POSTECH.">〈하강승인: 제0균열〉은 iPadOS 18 이상을 위한 3D 턴제 전략 어드벤처입니다. Apple Developer Academy @ POSTECH의 Challenge 5에서 시작했습니다.</p>
-          <span class="release-label" data-en="Coming to iPad"><span aria-hidden="true"></span>iPad용 출시 준비 중</span>
+    <section class="chapter platform-chapter" id="platform" aria-labelledby="platform-title">
+      <div class="shell platform-layout">
+        <figure class="platform-art">
+          <img src="media/cover.webp" width="1400" height="1050" loading="lazy" alt="탑의 관리자를 마주한 인물과 금색 하강승인 로고" data-en-alt="The game’s gold title above a lone figure facing the Administrators.">
+        </figure>
+        <div class="platform-copy">
+          <p class="kicker" lang="en">Platform</p>
+          <h2 id="platform-title" data-en="The tower awaits on iPad.">iPad에서 만나는 탑.</h2>
+          <p class="chapter-prose" data-en="Descent Authorized: Rift Zero is a 3D turn-based strategy adventure. It began as a solo Challenge 5 project at the Apple Developer Academy @ POSTECH.">〈하강승인: 제0균열〉은 3D 턴제 전략 어드벤처입니다. Apple Developer Academy @ POSTECH의 다섯 번째 챌린지에서 시작한 1인 개발 작품입니다.</p>
+          <dl class="platform-specs">
+            <div><dt data-en="Platform">지원 환경</dt><dd data-en="iPadOS 18 or later">iPadOS 18 이상</dd></div>
+            <div><dt data-en="Input">조작</dt><dd data-en="Apple Pencil or touch">Apple Pencil 또는 터치</dd></div>
+          </dl>
+          <a class="chapter-link" href="support/" data-language-link><span data-en="Game support">게임 지원</span></a>
         </div>
-        <img class="endcap-art" src="media/cover.webp" alt="양쪽의 관리자를 마주한 인물과 금색 하강승인 로고가 담긴 게임 키아트" width="1400" height="1050" loading="lazy" data-en-alt="Game artwork showing a figure facing the Administrators beneath the gold Descent Authorized logo.">
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="brand footer-brand" href="#top" aria-label="하강승인 처음으로" data-en-aria-label="Descent Authorized home">
-        <img src="media/brand-icon.webp" width="36" height="36" alt="">
-        <span class="brand-name" data-en="Descent Authorized">하강승인<span lang="en" data-en="RIFT ZERO">DESCENT AUTHORIZED</span></span>
-      </a>
+      <a class="brand" href="#top" aria-label="하강승인 처음으로" data-en-aria-label="Descent Authorized home"><img src="media/waypoint.webp" width="40" height="40" alt="">
+          <span class="brand-name"><strong data-en="Descent Authorized">하강승인</strong><span lang="en" data-en="RIFT ZERO">DESCENT AUTHORIZED</span></span></a>
       <small lang="en">Made by SangYoung Woo</small>
       <nav class="footer-links" aria-label="하단 메뉴" data-en-aria-label="Footer navigation">
+        <a href="support/" data-language-link data-en="Support">게임 지원</a>
         <a href="privacy/" data-language-link data-en="Privacy policy">개인정보처리방침</a>
-        <a class="back-to-top" href="#top" data-en="Back to top">맨 위로</a>
+        <a href="#top" data-en="Back to top">맨 위로</a>
       </nav>
     </div>
   </footer>
 
   <dialog class="video-dialog" id="gameplay-video" aria-labelledby="video-title">
     <div class="dialog-heading">
-      <h2 id="video-title" data-en="Gameplay video">플레이 영상</h2>
+      <h2 id="video-title" data-en="Combat footage">전투 플레이 영상</h2>
       <form method="dialog"><button class="dialog-close" aria-label="영상 닫기" autofocus data-en-aria-label="Close video" data-en="Close">닫기</button></form>
     </div>
     <video controls playsinline preload="none" poster="media/clip-poster.webp" aria-label="관리자 턴제 전투 플레이 영상" data-en-aria-label="Gameplay video of a turn-based battle with the Administrator" data-en="Your browser does not support video playback.">
