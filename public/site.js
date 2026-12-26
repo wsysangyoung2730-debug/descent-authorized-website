@@ -43,6 +43,7 @@ if (typeof videoDialog.showModal === 'function') {
     event.preventDefault();
     if (!video.hasAttribute('src')) video.src = videoLink.href;
     videoDialog.showModal();
+    video.play().catch(() => { /* Native controls allow playback to be started manually. */ });
   });
 
   videoDialog.addEventListener('close', () => {
