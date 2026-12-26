@@ -24,7 +24,7 @@ firebase deploy --only hosting --project descent-authorized
 ## 사이트 구성
 
 - `public/index.html`에는 세계관, 플레이 방식, 초반 층별 기록과 iPad 지원 정보가 담겨 있습니다.
-- 오른쪽의 다섯 막대로 섹션을 이동합니다. `public/styles.css`와 `public/site.js`는 스크롤 정렬과 현재 위치 표시, 탭과 플레이 영상을 처리합니다.
+- 오른쪽의 다섯 막대로 섹션을 이동합니다. 스크롤하면 실제 층별 원화와 앞쪽 철골이 서로 다른 속도로 지나가고, 위치 표시가 10F에서 06F까지 바뀝니다. 동작 줄이기 설정에서는 정지된 장면과 현재 층만 표시합니다.
 - 상단의 KO·EN 버튼으로 언어를 선택합니다. 선택은 저장되며 `?lang=en` 또는 `?lang=ko` 링크에서는 지정한 언어가 우선합니다.
 - [개인정보처리방침](https://descent-authorized.web.app/privacy/)과 [게임 지원](https://descent-authorized.web.app/support/)은 별도 페이지입니다.
 - 관리자 갤러리는 게임의 9·7·4층 로딩 원화를 사용합니다. 작은 화면에는 세로 구도를 제공하며, 원화를 누르면 선택한 관리자가 첫 화면에 표시됩니다.
