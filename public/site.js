@@ -59,6 +59,8 @@ if (railLinks.length) {
   const sections = railLinks.map((link) => document.getElementById(link.hash.slice(1)));
   const links = [...railLinks, ...document.querySelectorAll('.site-nav a')];
   const header = document.querySelector('.site-header');
+  const passages = Array.from(document.querySelectorAll('.floor-passage'));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let currentId;
   let frame;
   let landing = null;
@@ -89,14 +91,31 @@ if (railLinks.length) {
 
   function updateSection() {
     frame = 0;
-    const marker = document.documentElement.clientHeight / 2;
-    let current = sections[0];
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top > marker) break;
-      current = section;
+    const viewport = document.documentElement.clientHeight;
+    const marker = viewport / 2;
+    const bounds = passages.map(passage => passage.getBoundingClientRect());
+    let depth = 0;
+    let inShaft = false;
+    for (const [index, rect] of bounds.entries()) {
+      if (rect.bottom <= marker) {
+        depth = index + 1;
+      } else if (rect.top <= marker && rect.height > 0) {
+        depth = index + (marker - rect.top) / rect.height;
+        inShaft = true;
+      }
+      if (!reducedMotion.matches && rect.top < viewport && rect.bottom > 0) {
+        // The far wall and near steelwork share this position, with different travel distances.
+        const progress = (viewport - rect.top) / (viewport + rect.height);
+        passages[index].style.setProperty('--travel', (progress * 2 - 1).toFixed(4));
+      }
     }
-    // Keep the marks legible on the section physically behind the rail during travel.
-    const surface = current.id === 'world' ? 'light' : 'dark';
+    const stop = Math.round(depth);
+    const readout = (reducedMotion.matches ? stop : depth).toFixed(3);
+    if (rail.style.getPropertyValue('--floor-position') !== readout) {
+      rail.style.setProperty('--floor-position', readout);
+    }
+    const current = sections[stop];
+    const surface = !inShaft && current.id === 'world' ? 'light' : 'dark';
     if (rail.dataset.surface !== surface) rail.dataset.surface = surface;
     if (landing !== null) {
       if (Math.abs(window.scrollY - landing) > 2) return;
@@ -130,6 +149,7 @@ if (railLinks.length) {
     const top = window.scrollY + section.getBoundingClientRect().top - header.offsetHeight;
     selectDestination(section, Math.max(0, Math.min(top, document.scrollingElement.scrollHeight - viewport)));
   });
+  reducedMotion.addEventListener('change', scheduleUpdate);
   window.addEventListener('resize', updateLayout);
   window.addEventListener('pageshow', updateLayout);
   if ('ResizeObserver' in window) {
@@ -138,78 +158,4 @@ if (railLinks.length) {
     sections.forEach((section) => observer.observe(section));
   }
   updateLayout();
-  enableGentleAlignment(sections, header);
-}
-
-function enableGentleAlignment(sections, header) {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const edgeDistance = 18;
-  const idleDelay = 160;
-  let timer;
-  let manual = false;
-  let touching = false;
-  let lastY = window.scrollY;
-  let direction = 0;
-
-  function cancel() {
-    clearTimeout(timer);
-    manual = false;
-    direction = 0;
-  }
-
-  function settle() {
-    if (!manual || touching || !direction || reducedMotion.matches || videoDialog.open) return;
-    const sign = direction;
-    cancel();
-    for (const section of sections) {
-      const gap = section.getBoundingClientRect().top - header.offsetHeight;
-      // Only finish the last few pixels in the direction the reader was moving.
-      if (gap * sign > 1 && gap * sign <= edgeDistance) {
-        window.scrollBy({ top: gap, behavior: 'smooth' });
-        return;
-      }
-    }
-  }
-
-  function schedule() {
-    clearTimeout(timer);
-    if (manual && !touching && direction) timer = setTimeout(settle, idleDelay);
-  }
-
-  window.addEventListener('wheel', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
-        Math.abs(event.deltaY) <= Math.abs(event.deltaX) || videoDialog.open) {
-      cancel();
-      return;
-    }
-    clearTimeout(timer);
-    manual = true;
-  }, { passive: true });
-  window.addEventListener('touchstart', () => {
-    cancel();
-    touching = true;
-  }, { passive: true });
-  window.addEventListener('touchmove', event => {
-    manual = event.touches.length === 1 && (window.visualViewport?.scale ?? 1) === 1;
-  }, { passive: true });
-  window.addEventListener('touchend', event => {
-    touching = event.touches.length > 0;
-    schedule();
-  }, { passive: true });
-  window.addEventListener('touchcancel', () => {
-    touching = false;
-    cancel();
-  }, { passive: true });
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (manual && y !== lastY) {
-      direction = Math.sign(y - lastY);
-      schedule();
-    }
-    lastY = y;
-  }, { passive: true });
-  for (const type of ['pointerdown', 'keydown', 'hashchange', 'resize', 'pageshow']) {
-    window.addEventListener(type, cancel);
-  }
-  reducedMotion.addEventListener('change', cancel);
 }
