@@ -4,7 +4,6 @@ Apple Pencil로 마법진을 그려 싸우는 iPadOS 3D 턴제 게임 〈하강�
 
 작업을 시작하기 전에 [Git 작업 규칙](CONTRIBUTING.md)을 확인하세요.
 
-경북대 학생총회!
 ## 로컬 미리보기
 
 ```sh
